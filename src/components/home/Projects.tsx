@@ -5,27 +5,28 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
-import projectsData from '@/data/projects.json';
-import DetailModal from '@/components/shared/DetailModal';
-
-interface ProjectItem {
-    title: string;
-    subtitle?: string;
-    description: string;
-    stack: string[];
-    github?: string;
-    live?: string;
-    year: string;
-    image: string;
-}
+import {
+    PROJECT_CATEGORIES,
+    projects,
+    type ProjectCategory,
+    type ProjectItem,
+} from '@/lib/projects';
+import { cn, truncateWords } from '@/lib/utils';
 
 interface ProjectsProps {
     limit?: number;
 }
 
+type FilterOption = 'All' | ProjectCategory;
+
 export default function Projects({ limit }: ProjectsProps) {
-    const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-    const items = limit ? projectsData.slice(0, limit) : projectsData;
+    const [selectedCategory, setSelectedCategory] = useState<FilterOption>('All');
+
+    const baseItems = limit ? projects.slice(0, limit) : projects;
+    const items =
+        selectedCategory === 'All'
+            ? baseItems
+            : baseItems.filter((project) => project.categories.includes(selectedCategory));
 
     return (
         <section id="projects" className="section-padding bg-background">
@@ -41,66 +42,124 @@ export default function Projects({ limit }: ProjectsProps) {
                     </div>
                 )}
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {items.map((project: ProjectItem, index: number) => {
-                        return (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 40 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, margin: "-100px" }}
-                                transition={{ duration: 0.8, delay: index * 0.1 }}
-                                onClick={() => setSelectedProject(project)}
-                                className="group flex flex-col bg-card border border-border rounded-3xl overflow-hidden card-hover cursor-pointer"
-                            >
-                                <div className="aspect-video bg-muted relative overflow-hidden flex items-center justify-center border-b border-border/40">
-                                    <Image
-                                        src={project.image || "/assets/projects/sad.png"}
-                                        alt={project.title}
-                                        fill
-                                        unoptimized
-                                        className="object-cover group-hover:scale-105 transition-transform duration-700"
-                                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-card/60 via-transparent to-transparent opacity-40 pointer-events-none" />
-                                </div>
+                {!limit && (
+                    <div className="mb-10 flex flex-wrap gap-2">
+                        <button
+                            type="button"
+                            onClick={() => setSelectedCategory('All')}
+                            className={cn(
+                                'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border transition-all cursor-pointer',
+                                selectedCategory === 'All'
+                                    ? 'bg-foreground text-background border-foreground'
+                                    : 'bg-card text-muted-foreground border-border hover:text-foreground hover:border-foreground/30'
+                            )}
+                        >
+                            All
+                        </button>
 
-                                <div className="p-6 md:p-8 flex-1 flex flex-col">
-                                    <div className="flex justify-between items-start mb-2">
-                                        <h3 className="text-xl md:text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
-                                            {project.title}
-                                        </h3>
-                                        <span className="text-xs font-mono bg-muted px-2 py-1 rounded text-muted-foreground shrink-0 ml-2 font-semibold">{project.year}</span>
-                                    </div>
+                        {PROJECT_CATEGORIES.map((category) => {
+                            const isActive = selectedCategory === category;
 
-                                    {project.subtitle && (
-                                        <p className="text-xs font-medium text-primary mb-3">
-                                            {project.subtitle}
-                                        </p>
+                            return (
+                                <button
+                                    key={category}
+                                    type="button"
+                                    onClick={() => setSelectedCategory(category)}
+                                    className={cn(
+                                        'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border transition-all cursor-pointer',
+                                        isActive
+                                            ? 'bg-foreground text-background border-foreground'
+                                            : 'bg-card text-muted-foreground border-border hover:text-foreground hover:border-foreground/30'
                                     )}
+                                >
+                                    {category}
+                                </button>
+                            );
+                        })}
+                    </div>
+                )}
 
-                                    <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-6">
-                                        {project.description}
-                                    </p>
-
-                                    <div className="flex flex-wrap gap-2 mb-8 mt-auto">
-                                        {project.stack.map((tech: string) => (
-                                            <span key={tech} className="px-2.5 py-1 bg-muted/60 text-[10px] font-bold uppercase tracking-wider rounded-md text-foreground">
-                                                {tech}
-                                            </span>
-                                        ))}
-                                    </div>
-
-                                    <div className="pt-4 border-t border-border">
-                                        <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-foreground group-hover:gap-4 transition-all">
-                                            View Details <ArrowUpRight className="w-4 h-4 text-primary" />
+                {items.length > 0 ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {items.map((project: ProjectItem, index: number) => {
+                            return (
+                                <motion.div
+                                    key={project.slug}
+                                    initial={{ opacity: 0, y: 24 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.45, delay: index * 0.06 }}
+                                    className="group flex flex-col bg-card border border-border rounded-3xl overflow-hidden card-hover"
+                                >
+                                    <Link
+                                        href={`/projects/${project.slug}`}
+                                        className="flex-1 flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-3xl"
+                                    >
+                                        <div className="aspect-video bg-muted relative overflow-hidden flex items-center justify-center border-b border-border/40">
+                                            <Image
+                                                src={project.image || "/assets/projects/sad.png"}
+                                                alt={project.title}
+                                                fill
+                                                unoptimized
+                                                className="object-cover group-hover:scale-105 transition-transform duration-700"
+                                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                                            />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-card/60 via-transparent to-transparent opacity-40 pointer-events-none" />
                                         </div>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        );
-                    })}
-                </div>
+
+                                        <div className="p-6 md:p-8 flex-1 flex flex-col">
+                                            <div className="flex justify-between items-start mb-2">
+                                                <h3 className="text-xl md:text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
+                                                    {project.title}
+                                                </h3>
+                                                <span className="text-xs font-mono bg-muted px-2 py-1 rounded text-muted-foreground shrink-0 ml-2 font-semibold">{project.year}</span>
+                                            </div>
+
+                                            {project.subtitle && (
+                                                <p className="text-xs font-medium text-primary mb-3">
+                                                    {project.subtitle}
+                                                </p>
+                                            )}
+
+                                            <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-5">
+                                                {truncateWords(project.description, 18)}
+                                            </p>
+
+                                            <div className="flex flex-wrap gap-2 mb-6 mt-auto">
+                                                {project.categories.map((category: string) => (
+                                                    <span
+                                                        key={category}
+                                                        className="px-2.5 py-1 bg-muted/60 text-[10px] font-bold uppercase tracking-wider rounded-md text-foreground border border-border/40"
+                                                    >
+                                                        {category}
+                                                    </span>
+                                                ))}
+                                            </div>
+
+                                            <div className="pt-4 border-t border-border">
+                                                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-foreground group-hover:gap-4 transition-all">
+                                                    View Details <ArrowUpRight className="w-4 h-4 text-primary" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </Link>
+                                </motion.div>
+                            );
+                        })}
+                    </div>
+                ) : (
+                    <div className="py-16 text-center border border-dashed border-border rounded-3xl bg-card/50 space-y-4">
+                        <p className="text-sm text-muted-foreground">
+                            Belum ada project pada kategori ini.
+                        </p>
+                        <button
+                            type="button"
+                            onClick={() => setSelectedCategory('All')}
+                            className="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-foreground text-background hover:opacity-90 transition-opacity"
+                        >
+                            Tampilkan Semua
+                        </button>
+                    </div>
+                )}
 
                 {limit && (
                     <div className="mt-24 text-center">
@@ -110,18 +169,6 @@ export default function Projects({ limit }: ProjectsProps) {
                     </div>
                 )}
             </div>
-
-            <DetailModal
-                isOpen={!!selectedProject}
-                onClose={() => setSelectedProject(null)}
-                title={selectedProject?.title ?? ""}
-                description={selectedProject?.description ?? ""}
-                year={selectedProject?.year}
-                stack={selectedProject?.stack}
-                github={selectedProject?.github}
-                live={selectedProject?.live}
-                image={selectedProject?.image || "/assets/projects/sad.png"}
-            />
         </section>
     );
 }

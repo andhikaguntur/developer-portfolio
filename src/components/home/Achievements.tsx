@@ -7,6 +7,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import achievementsData from '@/data/achievements.json';
 import DetailModal from '@/components/shared/DetailModal';
+import { truncateWords } from '@/lib/utils';
 
 interface AchievementItem {
     id: number;
@@ -80,8 +81,8 @@ export default function Achievements({ limit }: AchievementsProps) {
                                         {item.organization}
                                     </div>
 
-                                    <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-6 flex-1">
-                                        {item.description}
+                                    <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-5 flex-1">
+                                        {truncateWords(item.description, 18)}
                                     </p>
 
                                     <div className="w-full pt-4 border-t border-border mt-auto">

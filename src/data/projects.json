@@ -1,7 +1,11 @@
 [
     {
+        "slug": "cv-sumber-anugerah-diesel",
         "title": "CV Sumber Anugerah Diesel",
         "subtitle": "Business Process Analysis & Requirements Engineering",
+        "categories": [
+            "Business & System Analysis"
+        ],
         "description": "Conducted in-depth business process analysis and modeled complete operational workflows using BPMN. Developed a comprehensive Software Requirements Specification (SRS) document based on business and functional requirements, proposing robust digital solutions to improve operational efficiency in construction equipment rental processes.",
         "stack": [
             "BPMN",
@@ -12,11 +16,22 @@
         ],
         "github": "https://github.com/andhikaguntur",
         "year": "2026",
-        "image": "/assets/projects/sad.png"
+        "image": "/assets/projects/sad.png",
+        "gallery": [
+            "/assets/projects/sad.png",
+            "/assets/projects/sad.png",
+            "/assets/projects/sad.png",
+            "/assets/projects/sad.png"
+        ]
     },
     {
+        "slug": "repoly-github-repo-analyzer",
         "title": "Repoly – GitHub Repo Analyzer & Visualizer",
         "subtitle": "AI-Powered Repo Analyzer & Low-Poly Tech Stack Visualizer",
+        "categories": [
+            "Business & System Analysis",
+            "Data & AI"
+        ],
         "description": "Developed the complete Product Requirements Document (PRD) and contributed to the specification of an AI-powered repository analysis platform. Collaborated in designing a low-poly visualization system to improve understanding of software technology stacks with 3 team members.",
         "stack": [
             "Product Requirements (PRD)",
@@ -26,11 +41,21 @@
         ],
         "github": "https://github.com/andhikaguntur",
         "year": "2026",
-        "image": "/assets/projects/repoly.png"
+        "image": "/assets/projects/repoly.png",
+        "gallery": [
+            "/assets/projects/repoly.png",
+            "/assets/projects/repoly.png",
+            "/assets/projects/repoly.png",
+            "/assets/projects/repoly.png"
+        ]
     },
     {
+        "slug": "himasisfo-upnyk-website",
         "title": "HIMASISFO UPNYK Website",
         "subtitle": "Student Council Information System",
+        "categories": [
+            "Software Development"
+        ],
         "description": "Contributed to the technical solution design for the student council website. Designed database schemas, authentication mechanisms, and backend architecture based on organizational requirements, collaborating closely with stakeholders to translate organizational needs into scalable system features.",
         "stack": [
             "Database Design",
@@ -40,6 +65,12 @@
         ],
         "github": "https://github.com/andhikaguntur",
         "year": "2025",
-        "image": "/assets/projects/himasisfo.png"
+        "image": "/assets/projects/himasisfo.png",
+        "gallery": [
+            "/assets/projects/himasisfo.png",
+            "/assets/projects/himasisfo.png",
+            "/assets/projects/himasisfo.png",
+            "/assets/projects/himasisfo.png"
+        ]
     }
 ]
