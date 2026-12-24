@@ -2,12 +2,12 @@
 
 import React, { useState } from 'react';
 import { motion } from "framer-motion";
-import { Plus } from "lucide-react";
+import { Plus, ArrowUpRight } from "lucide-react";
 import Link from 'next/link';
 import Image from 'next/image';
 import achievementsData from '@/data/achievements.json';
 import DetailModal from '@/components/shared/DetailModal';
-import { truncateWords } from '@/lib/utils';
+import { cn, truncateWords } from '@/lib/utils';
 
 interface AchievementItem {
     id: number;
@@ -29,19 +29,36 @@ export default function Achievements({ limit }: AchievementsProps) {
     const items = limit ? achievementsData.slice(0, limit) : achievementsData;
 
     return (
-        <section id="achievements" className="section-padding bg-background">
+        <section
+            id="achievements"
+            className={cn(
+                'w-full bg-background',
+                limit ? 'py-12 md:py-16 border-t border-border/60' : 'pt-0 pb-6 md:pb-10'
+            )}
+        >
             <div className="container-wide">
                 {limit && (
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="mb-16 text-center"
+                        className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4"
                     >
-                        <h2 className="text-4xl md:text-5xl font-bold tracking-tighter">
-                            Featured <span className="text-muted-foreground italic">Milestones.</span>
-                        </h2>
-                        <div className="mt-6 h-px bg-gradient-to-r from-transparent via-border to-transparent w-full" />
+                        <div>
+                            <span className="text-muted-foreground text-xs md:text-sm uppercase tracking-widest mb-3 block">
+                                Certifications &amp; Honors &mdash; 03
+                            </span>
+                            <h2 className="text-3xl md:text-5xl font-bold tracking-tighter">
+                                Featured <span className="text-muted-foreground italic">Milestones.</span>
+                            </h2>
+                        </div>
+                        <Link
+                            href="/achievements"
+                            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+                        >
+                            View Full Track Record
+                            <ArrowUpRight className="w-4 h-4 text-primary" />
+                        </Link>
                     </motion.div>
                 )}
 
@@ -100,8 +117,8 @@ export default function Achievements({ limit }: AchievementsProps) {
                 </div>
 
                 {limit && (
-                    <div className="mt-16 text-center">
-                        <Link href="/achievements" className="inline-flex items-center gap-2 text-sm uppercase tracking-widest font-bold text-foreground border-b-2 border-foreground pb-2 hover:opacity-70 transition-opacity">
+                    <div className="mt-12 text-center">
+                        <Link href="/achievements" className="inline-flex items-center gap-2 text-xs md:text-sm uppercase tracking-widest font-bold text-foreground border-b-2 border-foreground pb-2 hover:opacity-70 transition-opacity">
                             View Full Track Record
                         </Link>
                     </div>

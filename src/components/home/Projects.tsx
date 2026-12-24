@@ -29,21 +29,36 @@ export default function Projects({ limit }: ProjectsProps) {
             : baseItems.filter((project) => project.categories.includes(selectedCategory));
 
     return (
-        <section id="projects" className="section-padding bg-background">
+        <section
+            id="projects"
+            className={cn(
+                'w-full bg-background',
+                limit ? 'py-12 md:py-16 border-t border-border/60' : 'pt-0 pb-6 md:pb-10'
+            )}
+        >
             <div className="container-wide">
                 {limit && (
-                    <div className="mb-12">
-                        <span className="text-muted-foreground text-sm uppercase tracking-widest mb-4 block">
-                            Selected Work &mdash; 02
-                        </span>
-                        <h2 className="text-4xl md:text-6xl font-bold tracking-tighter">
-                            Featured <span className="text-muted-foreground italic">Projects.</span>
-                        </h2>
+                    <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div>
+                            <span className="text-muted-foreground text-xs md:text-sm uppercase tracking-widest mb-3 block">
+                                Selected Work &mdash; 02
+                            </span>
+                            <h2 className="text-3xl md:text-5xl font-bold tracking-tighter">
+                                Featured <span className="text-muted-foreground italic">Projects.</span>
+                            </h2>
+                        </div>
+                        <Link
+                            href="/projects"
+                            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+                        >
+                            Explore All Work
+                            <ArrowUpRight className="w-4 h-4 text-primary" />
+                        </Link>
                     </div>
                 )}
 
                 {!limit && (
-                    <div className="mb-10 flex flex-wrap gap-2">
+                    <div className="mb-8 flex flex-wrap gap-2">
                         <button
                             type="button"
                             onClick={() => setSelectedCategory('All')}
@@ -162,8 +177,8 @@ export default function Projects({ limit }: ProjectsProps) {
                 )}
 
                 {limit && (
-                    <div className="mt-24 text-center">
-                        <Link href="/projects" className="inline-flex items-center gap-2 text-sm uppercase tracking-widest font-bold text-foreground border-b-2 border-foreground pb-2 hover:opacity-70 transition-opacity">
+                    <div className="mt-12 text-center">
+                        <Link href="/projects" className="inline-flex items-center gap-2 text-xs md:text-sm uppercase tracking-widest font-bold text-foreground border-b-2 border-foreground pb-2 hover:opacity-70 transition-opacity">
                             Explore All Work Gallery
                         </Link>
                     </div>

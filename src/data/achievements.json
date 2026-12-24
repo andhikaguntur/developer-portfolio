@@ -1,5 +1,13 @@
 [
     {
+        "id": 5,
+        "year": "2026",
+        "title": "IBM SkillsBuild: AI Agent for Data Analysis",
+        "organization": "IBM SkillsBuild x Hacktiv8 Indonesia",
+        "description": "Completed the IBM SkillsBuild University Education program hosted by Hacktiv8 Indonesia (9 learning hours) on AI Agent for Data Analysis, and successfully delivered a final project fulfilling program requirements.",
+        "image": "/assets/achievements/sertif-ai-ibm.png"
+    },
+    {
         "id": 1,
         "year": "2025",
         "title": "Junior Web Developer Certification",
