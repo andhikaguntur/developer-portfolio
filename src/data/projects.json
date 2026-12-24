@@ -1,5 +1,57 @@
 [
     {
+        "slug": "marketiq-iphone-market-intelligence",
+        "title": "MarketIQ – iPhone Market Intelligence Dashboard",
+        "subtitle": "AI Agent for Data Analysis Powered by IBM Bob",
+        "categories": [
+            "Data & AI"
+        ],
+        "description": "Built an end-to-end market intelligence dashboard powered by an AI Agent for Data Analysis workflow using IBM Bob. Processed multi-table Indonesian iPhone retail datasets (customers, products, transactions, and transaction details from Q4 2021 to Q4 2024 across 7 major cities) into an interactive web dashboard featuring executive KPI summaries, storage and color preference breakdowns, quarterly sales trends, regional demographics, payment channel distribution, discount margin impact analysis, and automated insights.",
+        "stack": [
+            "IBM Bob",
+            "AI Agent",
+            "Data Analysis",
+            "Data Visualization",
+            "HTML/CSS",
+            "JavaScript"
+        ],
+        "github": "https://github.com/andhikaguntur",
+        "year": "2026",
+        "image": "/assets/projects/marketiq/01_cover.png",
+        "gallery": [
+            "/assets/projects/marketiq/02_produk_varian.png",
+            "/assets/projects/marketiq/03_tren_penjualan.png",
+            "/assets/projects/marketiq/04_demografi_regional.png",
+            "/assets/projects/marketiq/05_pembayaran_diskon.png"
+        ]
+    },
+    {
+        "slug": "ter-the-cut-barbershop-app",
+        "title": "Ter The Cut Barbershop App",
+        "subtitle": "Mobile CRM & Real-Time Reservation App (Flutter & Supabase)",
+        "categories": [
+            "Software Development"
+        ],
+        "description": "Designed and built a full-featured mobile reservation and loyalty CRM app for Ter The Cut Barbershop across 11 branches and 22 barbers in Yogyakarta, Sleman, and Bantul. Includes a 6-step booking wizard with anti-double-booking slot calculation, boarding-pass digital tickets, tiered loyalty points (Bronze, Silver, Gold) with voucher redemption, GPS-based nearest branch discovery, and an admin cashier panel.",
+        "stack": [
+            "Flutter",
+            "Dart",
+            "Supabase",
+            "PostgreSQL",
+            "SQLite",
+            "Geolocator"
+        ],
+        "github": "https://github.com/andhikaguntur",
+        "year": "2026",
+        "image": "/assets/projects/terthecut/01_cover.png",
+        "gallery": [
+            "/assets/projects/terthecut/02_booking_jadwal.png",
+            "/assets/projects/terthecut/03_tiket_digital.png",
+            "/assets/projects/terthecut/04_loyalty_reward.png",
+            "/assets/projects/terthecut/05_cabang_gps.png"
+        ]
+    },
+    {
         "slug": "cv-sumber-anugerah-diesel",
         "title": "CV Sumber Anugerah Diesel",
         "subtitle": "Business Process Analysis & Requirements Engineering",
