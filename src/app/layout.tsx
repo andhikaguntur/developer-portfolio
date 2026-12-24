@@ -51,7 +51,7 @@ export default function RootLayout({
               {/* Main Content Area */}
               <main className="flex-1 w-full min-h-screen p-4 md:p-8 lg:px-12 flex flex-col items-center pt-24 lg:pt-32 pb-12">
                 {/* Document/Paper Container */}
-                <div className="w-full max-w-[1400px] min-h-[calc(100vh-10rem)] bg-background border border-border/50 shadow-2xl shadow-foreground/5 rounded-3xl overflow-hidden relative">
+                <div className="w-full max-w-[1400px] min-h-[calc(100vh-10rem)] bg-background border border-border/50 shadow-2xl shadow-foreground/5 rounded-3xl overflow-clip relative">
                   {/* Subtle Paper Texture Overlay (optional via CSS) */}
                   <div className="absolute inset-0 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/paper-fibers.png')] opacity-[0.03] dark:opacity-[0.05]" />
 
