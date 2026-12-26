@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 import { useTheme } from '@/context/ThemeContext';
 import {
     Sun,
@@ -40,13 +40,13 @@ const ThemeToggle = () => {
     return (
         <button
             onClick={toggleTheme}
-            className="p-2 rounded-xl bg-muted/50 hover:bg-muted border border-border transition-all duration-300 flex items-center justify-center"
+            className="p-2 rounded-xl bg-muted/50 hover:bg-muted border border-border transition-all duration-300 flex items-center justify-center cursor-pointer"
             aria-label="Toggle Theme"
         >
             {theme === 'dark' ? (
-                <Sun size={18} className="text-yellow-500" />
+                <Sun size={17} className="text-yellow-500" />
             ) : (
-                <Moon size={18} className="text-slate-700" />
+                <Moon size={17} className="text-slate-700" />
             )}
         </button>
     );
@@ -55,6 +55,13 @@ const ThemeToggle = () => {
 export default function Navbar() {
     const pathname = usePathname();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
+    const { scrollY } = useScroll();
+
+    useMotionValueEvent(scrollY, 'change', (latest) => {
+        const next = latest > 36;
+        setIsScrolled((prev) => (prev === next ? prev : next));
+    });
 
     const isActive = (path: string) => {
         if (path === '/' && pathname === '/') return true;
@@ -64,64 +71,111 @@ export default function Navbar() {
 
     return (
         <>
-            {/* Desktop Navbar */}
-            <header className="hidden lg:flex fixed top-0 w-full h-20 border-b border-border bg-background/50 backdrop-blur-md z-50 px-8 items-center justify-between">
-                {/* Brand / Logo */}
-                <div className="flex items-center">
-                    <Link href="/" className="text-xl font-bold font-heading tracking-tighter hover:opacity-80 transition-opacity">
+            {/* Desktop Scroll-Aware Dynamic Navbar */}
+            <div className="hidden lg:flex fixed top-0 inset-x-0 z-50 justify-center pointer-events-none px-4 md:px-8 lg:px-12">
+                <motion.header
+                    initial={false}
+                    animate={{
+                        maxWidth: isScrolled ? 860 : 1400,
+                        marginTop: isScrolled ? 16 : 12,
+                        height: isScrolled ? 58 : 72,
+                        borderRadius: isScrolled ? 9999 : 22,
+                        paddingLeft: isScrolled ? 22 : 28,
+                        paddingRight: isScrolled ? 22 : 28,
+                    }}
+                    transition={{ type: 'spring', stiffness: 280, damping: 30 }}
+                    className={cn(
+                        'pointer-events-auto w-full flex items-center justify-between border transition-colors duration-300',
+                        isScrolled
+                            ? 'bg-background/85 backdrop-blur-xl border-border/80 shadow-xl shadow-foreground/5'
+                            : 'bg-background/70 backdrop-blur-md border-border/50 shadow-sm'
+                    )}
+                >
+                    {/* Brand / Logo */}
+                    <div className="flex items-center shrink-0">
+                        <Link
+                            href="/"
+                            className="text-lg xl:text-xl font-bold font-heading tracking-tighter hover:opacity-80 transition-opacity"
+                        >
+                            PORTFOLIO<span className="text-primary">.</span>
+                        </Link>
+                    </div>
+
+                    {/* Main Navigation */}
+                    <nav className="flex items-center gap-1">
+                        {NAV_ITEMS.map((item) => (
+                            <Link
+                                key={item.name}
+                                href={item.href}
+                                className={cn(
+                                    'flex items-center gap-2 rounded-full transition-all duration-300 group relative',
+                                    isScrolled ? 'px-3.5 py-2' : 'px-4 py-2.5',
+                                    isActive(item.href)
+                                        ? 'text-primary font-semibold'
+                                        : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                                )}
+                            >
+                                {isActive(item.href) && (
+                                    <motion.div
+                                        layoutId="navbar-active"
+                                        transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                                        className="absolute inset-0 bg-primary/10 rounded-full"
+                                    />
+                                )}
+                                <item.icon
+                                    size={15}
+                                    className={cn(
+                                        'transition-transform duration-300 group-hover:scale-110 relative z-10',
+                                        isActive(item.href)
+                                            ? 'text-primary'
+                                            : 'text-muted-foreground group-hover:text-foreground'
+                                    )}
+                                />
+                                <span className="text-sm relative z-10">{item.name}</span>
+                            </Link>
+                        ))}
+                    </nav>
+
+                    {/* Right Side / Theme Toggle */}
+                    <div className="flex items-center gap-3 shrink-0">
+                        <ThemeToggle />
+                    </div>
+                </motion.header>
+            </div>
+
+            {/* Mobile Scroll-Aware Header */}
+            <div className="lg:hidden fixed top-0 inset-x-0 z-50 pointer-events-none">
+                <motion.header
+                    initial={false}
+                    animate={{
+                        marginTop: isScrolled ? 10 : 0,
+                        marginLeft: isScrolled ? 14 : 0,
+                        marginRight: isScrolled ? 14 : 0,
+                        borderRadius: isScrolled ? 20 : 0,
+                    }}
+                    transition={{ type: 'spring', stiffness: 280, damping: 30 }}
+                    className={cn(
+                        'pointer-events-auto h-16 px-5 flex items-center justify-between transition-colors duration-300',
+                        isScrolled
+                            ? 'bg-background/90 backdrop-blur-xl border border-border/80 shadow-lg shadow-foreground/5'
+                            : 'bg-background/80 backdrop-blur-md border-b border-border'
+                    )}
+                >
+                    <Link href="/" className="text-xl font-bold font-heading tracking-tighter">
                         PORTFOLIO<span className="text-primary">.</span>
                     </Link>
-                </div>
-
-                {/* Main Navigation */}
-                <nav className="flex items-center gap-2">
-                    {NAV_ITEMS.map((item) => (
-                        <Link
-                            key={item.name}
-                            href={item.href}
-                            className={cn(
-                                'flex items-center gap-2 px-4 py-2.5 rounded-full transition-all duration-300 group relative',
-                                isActive(item.href)
-                                    ? 'text-primary font-semibold'
-                                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                            )}
+                    <div className="flex items-center gap-3">
+                        <ThemeToggle />
+                        <button
+                            onClick={() => setMobileMenuOpen(true)}
+                            className="p-2 rounded-lg bg-muted/50 cursor-pointer"
+                            aria-label="Open navigation menu"
                         >
-                            {isActive(item.href) && (
-                                <motion.div
-                                    layoutId="navbar-active"
-                                    className="absolute inset-0 bg-primary/10 rounded-full"
-                                />
-                            )}
-                            <item.icon size={16} className={cn(
-                                "transition-transform duration-300 group-hover:scale-110 relative z-10",
-                                isActive(item.href) ? "text-primary" : "text-muted-foreground group-hover:text-foreground"
-                            )} />
-                            <span className="text-sm relative z-10">{item.name}</span>
-                        </Link>
-                    ))}
-                </nav>
-
-                {/* Right Side / Theme Toggle */}
-                <div className="flex items-center gap-4">
-                    <ThemeToggle />
-                </div>
-            </header>
-
-            {/* Mobile Header */}
-            <header className="lg:hidden fixed top-0 left-0 right-0 h-16 border-b border-border bg-background/80 backdrop-blur-md z-50 px-6 flex items-center justify-between">
-                <Link href="/" className="text-xl font-bold font-heading tracking-tighter">
-                    PORTFOLIO<span className="text-primary">.</span>
-                </Link>
-                <div className="flex items-center gap-4">
-                    <ThemeToggle />
-                    <button
-                        onClick={() => setMobileMenuOpen(true)}
-                        className="p-2 rounded-lg bg-muted/50"
-                    >
-                        <Menu size={24} />
-                    </button>
-                </div>
-            </header>
+                            <Menu size={22} />
+                        </button>
+                    </div>
+                </motion.header>
+            </div>
 
             {/* Mobile Sidebar Overlay */}
             <AnimatePresence>
@@ -143,12 +197,14 @@ export default function Navbar() {
                         >
                             <div className="flex justify-between items-center mb-10">
                                 <span className="text-xl font-bold font-heading tracking-tighter">NAV</span>
-                                <button onClick={() => setMobileMenuOpen(false)} className="p-2 hover:bg-muted rounded-lg transition-colors">
+                                <button
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="p-2 hover:bg-muted rounded-lg transition-colors"
+                                    aria-label="Close navigation menu"
+                                >
                                     <X size={24} />
                                 </button>
                             </div>
-
-                            {/* Removed profile photo from mobile sidebar as per request "foto profil nya bisa dihilangkan saja" */}
 
                             <nav className="flex flex-col gap-2 mt-4">
                                 {NAV_ITEMS.map((item) => (

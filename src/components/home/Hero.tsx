@@ -37,12 +37,6 @@ const SOCIALS = [
     { name: 'LinkedIn', href: 'https://linkedin.com/in/andhika-guntur', icon: Linkedin },
 ];
 
-const IMPACT_STATS = [
-    { value: '3.85', label: 'GPA / 4.00', detail: 'Information Systems' },
-    { value: '90+', label: 'Mentored', detail: 'Lab Assistant' },
-    { value: '200+', label: 'Impacted', detail: 'HIMASISFO Programs' },
-];
-
 function CyclingButton() {
     const phrases = [
         'Aspiring IT Business Analyst',
@@ -277,28 +271,6 @@ export default function Hero() {
                                 competencies in business process modeling, requirements specification, database
                                 management, and system design.
                             </p>
-                        </div>
-
-                        {/* Quick Impact Bento Strip */}
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4">
-                            {IMPACT_STATS.map((stat) => (
-                                <div
-                                    key={stat.label}
-                                    className="p-4 md:p-5 rounded-2xl bg-card border border-border/60 flex flex-col justify-between gap-1"
-                                >
-                                    <span className="text-2xl md:text-3xl font-black font-heading tracking-tight text-foreground">
-                                        {stat.value}
-                                    </span>
-                                    <div>
-                                        <p className="text-[11px] font-bold uppercase tracking-wider text-primary">
-                                            {stat.label}
-                                        </p>
-                                        <p className="text-[11px] text-muted-foreground mt-0.5">
-                                            {stat.detail}
-                                        </p>
-                                    </div>
-                                </div>
-                            ))}
                         </div>
                     </div>
 

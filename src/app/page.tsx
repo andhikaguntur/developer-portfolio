@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
-import Projects from "@/components/home/Projects";
-import Achievements from "@/components/home/Achievements";
+import HomeProjects from "@/components/home/HomeProjects";
+import HomeAchievements from "@/components/home/HomeAchievements";
 import HomeCta from "@/components/home/HomeCta";
 
 export const metadata: Metadata = {
@@ -33,8 +33,8 @@ export default function Home() {
   return (
     <div className="w-full flex flex-col items-center justify-start">
       <Hero />
-      <Projects limit={3} />
-      <Achievements limit={3} />
+      <HomeProjects />
+      <HomeAchievements />
       <HomeCta />
     </div>
   );
